@@ -1,0 +1,38 @@
+CMSI 4071 Fall 2026
+Project Proposal Feedback
+Project: Loot grocery savings application
+=========================
+Guideline Requirement                        Status
+-------------------------------     ----------------------------
+High-level overview                 Meets or Exceeds Requirement
+Comparison to existing software     Meets or Exceeds Requirement
+Important features listed           Meets or Exceeds Requirement
+Hardware/software Requirements      Software OK, Hardware partial
+End users identified                Meets or Exceeds Requirement
+Maintenance discussed               Meets or Exceeds Requirement
+Applies prior learning              Meets or Exceeds Requirement
+Extends prior learning              Meets or Exceeds Requirement
+Appropriate difficulty              Meets or Exceeds Requirement
+Feasible in one semester            Meets or Exceeds Requirement
+Required skills/tools available     Meets or Exceeds Requirement
+Interest and motivation             Meets or Exceeds Requirement
+
+
+Summary:
+--------
+Overall Assessment
+The proposal is very closely aligned with the CMSI 4071 Proposal
+Guidelines and addresses essentially every required category.  The only gap
+is having no explicit identification of the hardware required to run or
+develop the system.
+
+Guideline-Based Recommendation
+Add one sentence identifying the expected hardware environment (e.g.,
+iPhones for users, standard development machines, and any necessary server
+infrastructure).  With that addition, the proposal would fully satisfy all
+of the written proposal requirements described in the CMSI 4071 Proposal
+Guidelines.
+
+Full 5% for this deliverable.
+
+Nice job overall!  Presentation was very good.  Keep up the good work.
