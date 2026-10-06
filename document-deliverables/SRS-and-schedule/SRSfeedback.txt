@@ -1,0 +1,162 @@
+
+Documentation Feedback ~ Deliverable #2
+Software Requirements Specification
+Initial Development Schedule
+CMSI 4071 Fall 2026
+=======================================
+
+COMPONENT BREAKDOWN:
+   Assessment: FAIR TO GOOD
+      The document provides a high-level system component diagram and
+      identifies the following major components:
+         * iOS Mobile Client
+         * Python Backend API
+         * MongoDB Database
+         * Mapping/Routing Service
+         * AI Service (Stretch Goal)
+      These components represent the system architecture at a conceptual
+      level and provide a useful overview of how major services interact.
+   Completeness Analysis
+      Unlike a traditional SRS, the document does not formally decompose the
+      system into CSCs and CSUs. Most functionality is organized by user
+      feature rather than by software component. As a result, traceability
+      between architecture and requirements is weaker than it would be in a
+      Waterfall-style specification.  This can be rectified with the second
+      submission when more detail is known.
+   Areas Missing or Underdeveloped
+      * No formal CSC/CSU decomposition, only implied from the diagram.
+      * No interface specifications between components.
+      * No breakdown of backend responsibilities.
+      * No dedicated security or authentication component.
+      * Data-processing and crowdsourcing services are not represented as
+         separate architectural units.
+   Suggestions for Improvement
+      * Decompose the system into major software components such as
+         Authentication, Pantry Management, Grocery Lists, Price Comparison,
+         Crowdsourcing, Route Planning, and AI Services.
+
+      * Add interface definitions showing what data is exchanged among the
+         mobile client, backend API, database, mapping service, and AI
+         services.
+
+FUNCTIONAL REQUIREMENTS:
+   Assessment: VERY GOOD
+      The functional requirements section is comprehensive and covers nearly
+      all major user-facing functionality expected from the application.
+      Coverage includes:
+         * Account creation and authentication
+         * Dashboard management
+         * Digital pantry management
+         * Grocery-list management
+         * Barcode scanning
+         * Store and product search
+         * Price comparison
+         * Crowdsourced reporting
+         * Route planning
+         * Content moderation
+         * Aggregate-data computation
+         * AI-assisted list generation (stretch goal)
+      The user stories are generally easy to understand and contain clear
+      user motivation.
+   Completeness Analysis
+      The document covers the primary workflows from account creation through
+      shopping-trip optimization. Error-handling behavior is addressed in
+      multiple areas, including failed authentication, barcode lookup
+      failures, empty search results, insufficient pricing data, and content
+      moderation rejection feedback.
+   Areas Missing or Underdeveloped
+      * Several requirements remain marked TBD.
+      * Security requirements are minimal.
+      * Privacy requirements for crowdsourced data are not specified.
+      * Data backup and recovery behavior is absent.
+      * Administrative functions are only lightly described.
+   Suggestions for Improvement
+      * Add requirements governing privacy, protection of user data,
+         permission management, account deletion, and data retention.
+
+      * Add functional requirements for backup, disaster recovery, audit
+         logging, and administrator management operations.
+
+PERFORMANCE REQUIREMENTS:
+   Assessment: GOOD
+      The performance requirements contain measurable response-time goals and
+      resource expectations for major user workflows.
+      Examples include:
+         * Authentication within 3 seconds.
+         * Search results within 2 seconds.
+         * Price comparison within 3 seconds.
+         * Route generation within 5 seconds.
+         * Aggregate updates within 10 seconds.
+         * Support for 200 concurrent users.
+         * Minimum 50 FPS UI performance.
+         * Database operations within 1.5 seconds.
+         * API responses within 2 seconds.
+   Completeness Analysis
+      The section demonstrates good awareness of responsiveness and user
+      experience. Most performance requirements are measurable and suitable
+      for acceptance testing.
+   Areas Missing or Underdeveloped
+      * Reliability requirements are absent.
+      * Availability requirements are absent.
+      * Recovery-time objectives are absent.
+      * Storage-footprint requirements remain TBD.
+      * Scalability beyond 200 users is not discussed.
+   Suggestions for Improvement
+      * Add availability, reliability, and recovery requirements such as
+         uptime targets, backup restoration times, and acceptable data-loss
+         thresholds.
+      * Finalize storage and resource-utilization requirements, including
+         memory, battery, storage, and backend-capacity limits.
+
+ENVIRONMENT REQUIREMENTS:
+   Assessment: VERY GOOD
+      The environmental requirements are one of the stronger sections of the
+      document. Development and execution environments are separated and
+      include both hardware and software requirements.
+      The specification identifies:
+         * Development hardware requirements.
+         * Development software requirements.
+         * Supported iOS versions.
+         * Backend technologies.
+         * Database technologies.
+         * Third-party mapping services.
+         * Deployment mechanisms.
+         * Version-control tools.
+   Completeness Analysis
+      The environment section provides enough detail for another team to
+      recreate the intended development environment. Software versions are
+      specified for several major technologies, including Swift, Python,
+      Xcode, and iOS.
+   Areas Missing or Underdeveloped
+      * Cloud-hosting provider remains TBD.
+      * AI technology selection remains TBD.
+      * Testing environments are not specified.
+      * Monitoring and logging environments are not described.
+      * Backup and disaster-recovery infrastructure is absent.
+   Suggestions for Improvement
+      * Define the hosting platform, monitoring solution, backup strategy,
+         and logging infrastructure used in production.
+      * Add explicit testing-environment requirements covering simulators,
+         test devices, test databases, and performance-testing tools.
+
+OVERALL ASSESSMENT:
+   Category                          Points
+   Component Breakdown               0.5/1
+   Functional Requirements             4/4
+   Performance Requirements            2/2
+   Environment Requirements            1/1
+                                     =====
+   Subtotal                          7.5/8
+   Preliminary Schedule                2/2 Gantt chart looks great!
+   ------------------------------------------------------
+   Total Percentage:  9.5/10 = 95% which is an A
+
+OVERALL ASSESSMENT:
+   This is a strong Agile requirements specification with well-developed
+   user stories, thoughtful performance requirements, and a detailed
+   environment section.  The document is very effective at describing what
+   users want to accomplish, but less effective at decomposing the software
+   into implementation-oriented components.  Nice that you listed all your
+   current assumptions, too!
+
+   Nice work on this ~ keep it up!
