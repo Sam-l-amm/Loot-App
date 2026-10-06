@@ -251,3 +251,18 @@ pre {
   background: #fff;
   object-fit: contain;
 }
+
+.dimzip {
+  color: var(--dim);
+}
+
+.sub {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--dim);
+  font-size: 0.8rem;
+}
+
+.was {
+  text-decoration: line-through;
+}

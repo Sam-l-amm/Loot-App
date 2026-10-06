@@ -10,6 +10,7 @@ function problems(d) {
   if (!d.name) out.push('missing name');
   if (d.price == null) out.push(d.priceRaw ? `price is not a plain number: "${d.priceRaw}"` : 'missing price');
   else if (d.price <= 0) out.push('price is zero or negative');
+  if (d.originalPrice != null && d.price != null && d.price > d.originalPrice) out.push('price above original');
   if (!d.validFrom || !d.validTo) out.push('missing valid dates');
   else if (new Date(d.validTo) < new Date(d.validFrom)) out.push('ends before it starts');
   return out;
@@ -22,6 +23,7 @@ export default function App() {
   const [open, setOpen] = useState(null);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
+  const [store, setStore] = useState('');
   const [sort, setSort] = useState('name');
   const [onlyProblems, setOnlyProblems] = useState(false);
 
@@ -37,7 +39,7 @@ export default function App() {
       .then((r) => r.json())
       .then((d) => {
         if (d.error) return setError(d.error);
-        setItems(d); setOpen(null); setError('');
+        setItems(d); setOpen(null); setStore(''); setError('');
       })
       .catch(() => setError('Cannot reach the API. Is the server running on port 4000?'));
   }, [collection]);
@@ -45,6 +47,7 @@ export default function App() {
   const shown = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = items.filter((d) =>
+      (!store || d.store === store) &&
       (!q || (d.name || '').toLowerCase().includes(q) || (d.brand || '').toLowerCase().includes(q)) &&
       (!onlyProblems || problems(d).length));
     const by = {
@@ -54,8 +57,9 @@ export default function App() {
       ending: (a, b) => new Date(a.validTo || 8.64e15) - new Date(b.validTo || 8.64e15),
     };
     return [...list].sort(by[sort]);
-  }, [items, search, sort, onlyProblems]);
+  }, [items, search, store, sort, onlyProblems]);
 
+  const stores = useMemo(() => [...new Set(items.map((d) => d.store).filter(Boolean))].sort(), [items]);
   const withPrice = items.filter((d) => d.price != null).length;
   const flagged = items.filter((d) => problems(d).length).length;
   const lastEnd = items.reduce((m, d) => (d.validTo && d.validTo > m ? d.validTo : m), '');
@@ -64,7 +68,7 @@ export default function App() {
     <main>
       <header>
         <h1>Loot</h1>
-        <p></p>
+        <p>Scraped grocery flyer data from MongoDB. Check that it looks right before we build on it.</p>
         <dl className="stats">
           <div><dt>Items</dt><dd>{items.length}</dd></div>
           <div><dt>With a valid price</dt><dd>{withPrice}</dd></div>
@@ -77,6 +81,12 @@ export default function App() {
         <select value={collection} onChange={(e) => setCollection(e.target.value)} aria-label="Collection">
           {collections.map((c) => <option key={c}>{c}</option>)}
         </select>
+        {stores.length > 0 && (
+          <select value={store} onChange={(e) => setStore(e.target.value)} aria-label="Store">
+            <option value="">All stores</option>
+            {stores.map((x) => <option key={x}>{x}</option>)}
+          </select>
+        )}
         <input placeholder="Search name or brand" value={search} onChange={(e) => setSearch(e.target.value)} />
         <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort">
           <option value="name">Name A–Z</option>
@@ -110,14 +120,22 @@ export default function App() {
                         <div>
                           {d.name || <i>unnamed</i>}
                           {d.brand && <span className="dim"> · {d.brand}</span>}
+                          {(d.store || d.category) && <span className="sub">{[d.store, d.category].filter(Boolean).join(' · ')}</span>}
                           {issues.map((i) => <span key={i} className="issue">{i}</span>)}
                         </div>
                       </div>
                     </td>
-                    <td className="num"><b>{money(d.price)}</b></td>
-                    <td>{d.discount != null ? String(d.discount) : <span className="dim">—</span>}</td>
+                    <td className="num">
+                      <b>{money(d.price)}</b>
+                      {d.originalPrice != null && d.originalPrice !== d.price && <span className="sub was">{money(d.originalPrice)}</span>}
+                      {d.priceNote && <span className="sub">{d.priceNote}</span>}
+                    </td>
+                    <td>{d.discount != null ? <span className="tag">{d.discount}%</span> : <span className="dim">—</span>}</td>
                     <td className="dim">{day(d.validFrom)} to {day(d.validTo)}</td>
-                    <td className="dim">{d.flyerId ?? '—'}</td>
+                    <td className="dim">
+                      {d.flyerId ?? '—'}
+                      {d.zips?.length > 0 && <span className="issue dimzip">{d.zips[0]}</span>}
+                    </td>
                   </tr>
                   {open === id && (
                     <tr className="raw"><td colSpan={5}><pre>{JSON.stringify(d.raw, null, 2)}</pre></td></tr>
