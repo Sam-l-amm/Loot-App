@@ -1,0 +1,6 @@
+{
+  "name": "loot-api",
+  "type": "module",
+  "scripts": { "start": "node --env-file=.env server.js", "seed": "node seed.js" },
+  "dependencies": { "cors": "^2.8.5", "express": "^4.19.2", "mongodb": "^6.8.0" }
+}
