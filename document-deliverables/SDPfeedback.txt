@@ -1,0 +1,111 @@
+
+Documentation Feedback ~ Deliverable #3
+Software Development Plan [SDP]
+CMSI 4071 Fall 2026
+=======================================
+
+INTRODUCTION/DELIVERABLES SECTION:
+   Assessment: Excellent
+      Strengths
+         • Includes all major project artifacts expected for the
+           remainder of the semester.
+         • Deliverables are accompanied by target completion dates.
+         • Descriptions clearly explain the purpose and content of each
+           deliverable.
+         • Final documentation, testing materials, and demonstration
+           activities are included.
+         • Deliverables align well with the overall project schedule.
+      Areas for Improvement
+         • Formal acceptance criteria are not defined.
+         • Individual ownership for each deliverable is not specified.
+      Suggestions
+         1. Add measurable completion criteria for each deliverable,
+            including review, approval, and testing requirements.
+         2. Identify a primary owner or lead reviewer for every major
+            deliverable to improve accountability.
+
+PROJECT RESOURCES SECTION:
+   Assessment: Excellent
+      Strengths
+         • Hardware and software resources are clearly separated and
+           organized.
+         • Resource descriptions explain how each resource supports the
+           project.
+         • Development, testing, deployment, and demonstration needs
+           are addressed.
+         • Required technologies and service platforms are identified.
+         • Version information is provided for major development tools.
+      Areas for Improvement
+         • The AI service remains unspecified.
+         • Resource availability and backup plans are not discussed.
+      Suggestions
+         1. Identify the specific AI technology that will be used if
+            the stretch-goal functionality is implemented.
+         2. Document contingency plans for critical services such as
+            mapping APIs, databases, and network availability.
+
+PROJECT ORGANIZATION SECTION:
+   Assessment: Very Good
+      Strengths
+         • Team responsibilities are clearly assigned.
+         • Technical ownership is distributed logically among team
+           members.
+         • Roles align well with project subsystems.
+         • Shared responsibilities for reviews, testing, integration,
+           documentation, and demonstrations are identified.
+         • The organization section is concise and easy to understand.
+      Areas for Improvement
+         • No organizational chart is included.
+         • Communication and decision-making procedures are described
+           only briefly.
+      Suggestions
+         1. Add a simple organizational chart showing reporting and
+            coordination relationships among team members.
+         2. Define procedures for resolving technical disagreements,
+            approving design changes, and managing schedule issues.
+
+PROJECT SCHEDULE SECTION:
+   Assessment: Very Good
+      Strengths
+         • Includes both a GANTT chart and a detailed Task/Resource
+           Table.
+         • Schedule activities span the full project lifecycle.
+         • Responsibilities and required resources are identified for
+           all major tasks.
+         • Integration, testing, stabilization, and final delivery
+           activities are explicitly planned.
+         • The schedule demonstrates good workload distribution across
+           team members.
+      Areas for Improvement
+         • Task dependencies are listed but could be more detailed.
+         • Critical-path activities are not explicitly identified.
+         • Duration information for each task is implied by the chart
+           rather than explicitly stated.
+      Suggestions
+         1. Identify critical-path activities and schedule slack to
+            improve schedule-risk analysis.
+         2. Add estimated effort or duration values for major tasks to
+            improve schedule tracking and project control.
+
+
+OVERALL ASSESSMENT:
+   Category                          Points
+   Project Deliverables                1
+   Project Resources                   1
+   Project Organization                0.9
+   Project Schedule                    1.8
+                                     =====
+   Subtotal                            4.7
+   ------------------------------------------------------
+   Total Percentage:   4.7/5 = 94% which is an A
+
+   This is a strong Software Development Plan that closely follows the
+      expected SDP structure.  The Deliverables section is comprehensive,
+      the Resources section is well documented, the Organization section
+      provides clear responsibility assignments, and the Schedule section
+      contains both graphical and tabular planning information.
+   The most significant opportunities for improvement are the addition of
+      acceptance criteria, contingency planning, formalized
+      project-management procedures, and explicit critical-path analysis.
+
+Very good work!  Keep on going like this...
