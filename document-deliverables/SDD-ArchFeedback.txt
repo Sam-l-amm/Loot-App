@@ -1,0 +1,259 @@
+
+Documentation Feedback ~ Deliverable #4
+Software Design Document ~ Architecture
+CMSI 4071 Fall 2026
+=======================================
+
+INTRODUCTION SECTION:
+   System objectives section
+      Strengths
+         Excellent linkage to requirement groups.
+         Clearly separates functional and non-functional objectives.
+         Demonstrates strong requirements traceability.
+         Includes maintainability, extensibility, security, performance, and
+            scalability objectives.
+         Includes architectural scope limitations appropriate for a senior
+            capstone project.
+      Suggestions
+         Include reliability and availability objectives explicitly.
+         Include measurable architectural goals related to concurrent-user
+         support.
+
+   Hardware, software, and human interfaces section
+      Strengths
+         Comprehensive interface coverage.
+         Clearly identifies hardware, software, and human interfaces.
+         Uses a useful summary table.
+         Appropriate architectural abstraction level.
+      Suggestions
+         Introduce trust boundaries before discussing individual interfaces.
+         Include discussion of dependency risks associated with external
+            services.
+      HARDWARE INTERFACE: IPHONE
+         Strengths
+            Strong connection to execution-environment requirements.
+            Covers networking, storage, and camera requirements.
+            Includes degraded-network behavior.
+         Suggestions
+            More explicitly connect architectural decisions to PR-9 rendering
+               requirements.
+            Discuss memory-management assumptions.
+      HARDWARE INTERFACE: DEVELOPMENT COMPUTERS
+         Strengths
+            Consistent with development-environment requirements.
+            Clearly identifies development constraints.
+         Suggestions
+            Some content is project-environment information rather than
+               architecture.
+            Could be shortened to emphasize runtime architecture.
+      CLIENT-TO-BACKEND INTERFACE
+         Strengths
+            Clearly defines communication responsibilities.
+            Establishes important security boundaries.
+            Clearly identifies protocols and payload formats.
+         Suggestions
+            Add API versioning strategy.
+            Discuss rate-limiting and abuse protection.
+      BACKEND-TO-DATABASE INTERFACE
+         Strengths
+            One of the strongest interface descriptions.
+            Explains data organization rationale.
+            Discusses transactional behavior and performance optimization.
+         Suggestions
+            Clarify indexing approaches for route-planning queries.
+            Discuss backup and recovery assumptions.
+      BACKEND-TO-MAPPING SERVICE INTERFACE
+         Strengths
+            Simple and focused architectural description.
+            Includes failure handling and timeout behavior.
+            Protects API credentials appropriately.
+         Suggestions
+            Discuss API quota management.
+            Discuss monitoring of mapping-service outages.
+      BACKEND-TO-AI SERVICE INTERFACE
+         Strengths
+            Correctly treats AI as optional.
+            Separates AI-generated output from verified information.
+            Contains appropriate failure isolation.
+         Suggestions
+            Discuss privacy implications of future providers.
+            Identify architectural selection criteria for providers.
+      DEVELOPMENT AND DEPLOYMENT INTERFACES
+         Strengths
+            Covers deployment constraints clearly.
+            Consistent with project constraints.
+         Suggestions
+            Include a concise deployment-topology discussion.
+            Briefly discuss operational monitoring.
+
+ARCHITECTURAL DESIGN SECTION:
+   Major software components section
+      Strengths
+            Clearly explains architectural philosophy.
+            Maintains strong separation of concerns.
+            Defines ownership of trust-sensitive operations.
+         Suggestions
+            Include tradeoff discussion supporting the monolithic backend
+               approach.
+            Discuss architectural support for concurrency goals.
+      MAJOR SOFTWARE COMPONENTS
+         Strengths
+            Excellent component descriptions.
+            Each component includes responsibilities, dependencies,
+               inputs/outputs, and error handling.
+            Strong traceability to requirement groups.
+         Maintains architectural focus throughout.
+            Suggestions
+            Add ownership of cross-cutting concerns such as logging,
+               monitoring, and auditing.
+            Include a component-relationship summary before detailed
+               descriptions.
+      iOS PRESENTATION LAYER
+         Strengths
+            Clearly defined responsibilities.
+            Excellent handling of user-visible errors.
+            Strong alignment with user-facing requirements.
+         Suggestions
+            Discuss cache-management strategy in more detail.
+      iOS API CLIENT
+         Strengths
+            Strong reliability decisions.
+            Good treatment of retry behavior.
+            Handles session-expiration requirements well.
+         Suggestions
+            Formally document retry limits and throttling behavior.
+      AUTHENTICATION SERVICE
+         Strengths
+            Covers all authentication requirements.
+            Good account-verification treatment.
+            Suggestions
+         Clarify password-reset architecture.
+            Document recovery workflows at a higher level.
+      CATALOG AND LIST SERVICE
+         Strengths
+            Clear responsibility allocation.
+            Includes useful indexing discussion.
+            Strong requirements alignment.
+         Suggestions
+            Clarify ownership of dashboard calculations.
+      PRICE COMPARISON SERVICE
+         Strengths
+            One of the strongest component descriptions.
+            Directly addresses key performance requirements.
+            Provides architectural rationale for precomputed values.
+         Suggestions
+            Discuss scalability of aggregate-data updates as contribution
+               volume grows.
+      CROWDSOURCING AND MODERATION SERVICE
+         Strengths
+            Good separation of responsibilities.
+            Supports both automated and manual moderation.
+            Includes useful error-handling discussion.
+         Suggestions
+            Expand discussion of administrator workflows.
+            Include an audit-log retention strategy.
+      ROUTE PLANNING SERVICE
+         Strengths
+            Clearly defined inputs and outputs.
+            Includes fallback behavior.
+            Strong alignment with routing requirements.
+         Suggestions
+            Provide a higher-level explanation of route-selection logic.
+      RECOMMENDATION SERVICE (STRETCH)
+         Strengths
+            Properly isolated from core architecture.
+            Strong failure containment.
+         Suggestions
+            Add extension points for future AI providers or models.
+
+   Major software interactions section
+      Strengths
+         Excellent interaction descriptions.
+         Performance requirements are connected to runtime behavior.
+         Error handling is consistently documented.
+         Fallback behavior is clearly specified.
+      Suggestions
+         Include an interaction-overview diagram reference at the start of
+            the section.
+         More explicitly discuss concurrent-user behavior.
+
+   Architectural design diagrams section
+      Strengths
+         Appropriate diagram set for architectural design.
+         Diagrams are consistent with the textual architecture.
+         Use-case, deployment/component, and sequence viewpoints provide
+            good complementary coverage.
+      Suggestions
+         Consider adding a top-level class or package diagram.
+         Consider adding a data-flow diagram for aggregate price-update
+            processing.
+      USE CASE DIAGRAM
+         Strengths
+            Comprehensive representation of primary actors and
+               functionality.
+            Correctly separates stretch-goal functionality.
+         Suggestions
+            Show authentication dependencies more explicitly.
+      COMPONENT AND DEPLOYMENT DIAGRAM
+         Strengths
+            Excellent architectural diagram.
+            Clearly illustrates trust boundaries.
+            Consistent with component decomposition.
+         Suggestions
+            Add persistence details for aggregate pricing records.
+      SEQUENCE DIAGRAM
+         Strengths
+            Well-chosen scenario.
+            Includes both success and failure paths.
+            Demonstrates component interactions effectively.
+         Suggestions
+            Add a second sequence diagram for route generation since it is
+               a core architectural capability.
+
+OVERALL ASSESSMENT:
+   Category                            Points
+   -----------------------------       ------
+   INTRODUCTION:
+      System objectives                1 of 1
+      H/W, S/W, Human I/F              2 of 2
+
+   ARCHITECTURAL DESIGN SECTION:
+      Major software components        2 of 2
+      Major software interactions      2 of 2
+      Architectural design diagrams    3 of 3
+                                       ======
+                                           10
+   ------------------------------------------------------
+   Total Percentage:  10/10 = 100% which is an A-plus
+
+COMMENTS:
+
+The architectural SDD is strong and demonstrates a good understanding of
+architectural design principles.  The document maintains a clear separation
+between client, backend, database, and external services, provides
+traceability to requirements, and focuses on component responsibilities
+rather than implementation details.
+
+The strongest aspects are component decomposition, traceability to
+requirements, error-handling considerations, performance-oriented
+architectural decisions, and diagram quality.  The primary areas for
+improvement are deeper treatment of scalability, more complete coverage of
+administrative workflows, and additional discussion of architectural
+tradeoffs.  Its strongest sections are the system objectives, interface
+definitions, component decomposition, interaction design, and
+component/deployment diagram.
+
+
+The architecture is highly consistent with the requirements and provides
+clear component boundaries, strong traceability, effective handling of
+failures, and meaningful linkage between architectural decisions and
+performance requirements.
+
+The primary opportunities for improvement are more explicit scalability
+discussion, deeper treatment of operational concerns such as monitoring and
+audit logging, and somewhat richer architectural treatment of administrator
+workflows and future AI extensibility.
+
+Overall Rating: Strong Architectural SDD
+
+VERY nice work on this!
