@@ -1,0 +1,21 @@
+{
+  "name": "shelfcheck-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon --env-file=.env src/server.js",
+    "start": "node --env-file=.env src/server.js",
+    "build-prices": "node --env-file=.env scripts/build-prices.js",
+    "test": "node --env-file=.env --test tests/api.test.js",
+    "enrich-locations": "node --env-file=.env scripts/enrich-locations.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "mongodb": "^6.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}
