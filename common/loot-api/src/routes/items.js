@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getDb } from "../db.js";
+import { getDb, getDerivedDb } from "../db.js";
 import { parseGeo, findNearbyStores, isGeoIndexError, geoUnavailable } from "../geo.js";
 
 const router = Router();
@@ -64,6 +64,7 @@ router.get("/:id/prices", async (req, res, next) => {
       );
     if (!item) return notFound(res);
 
+    const derived = getDerivedDb(); // prices and store coordinates may live in a separate database
     const cutoff = new Date(Date.now() - STALE_DAYS * 24 * 3600 * 1000);
     const chain = req.query.chain ? String(req.query.chain).toLowerCase() : undefined;
     const wantsGeo = req.query.lat !== undefined || req.query.lng !== undefined;
@@ -73,12 +74,12 @@ router.get("/:id/prices", async (req, res, next) => {
       const geo = parseGeo(req.query);
       if (!geo) return bad(res, "lat and lng must be valid coordinates");
 
-      const stores = await findNearbyStores(db, { ...geo, chain, limit: 50 });
+      const stores = await findNearbyStores(derived, { ...geo, chain, limit: 50 });
       const storeByKey = new Map(stores.map((s) => [`${s.chain}:${s.locationId}`, s]));
 
       let rows = [];
       if (stores.length) {
-        rows = await db
+        rows = await derived
           .collection("prices")
           .find({
             itemId: item._id,
@@ -101,6 +102,7 @@ router.get("/:id/prices", async (req, res, next) => {
               name: s.name ?? null,
               address: s.address ?? null,
               distanceMiles: s.distanceMiles,
+              geoPrecision: s.geoPrecision ?? null,
             },
             _distance: s.distanceMeters,
           };
@@ -117,7 +119,7 @@ router.get("/:id/prices", async (req, res, next) => {
     const match = { itemId: item._id, fetchedAt: { $gt: cutoff } };
     if (chain) match.chain = chain;
 
-    const byChain = await db
+    const byChain = await derived
       .collection("prices")
       .aggregate([
         { $match: match },

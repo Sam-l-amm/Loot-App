@@ -4,18 +4,18 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nodemon --env-file=.env src/server.js",
+    "dev": "node --watch --env-file=.env src/server.js",
     "start": "node --env-file=.env src/server.js",
     "build-prices": "node --env-file=.env scripts/build-prices.js",
-    "test": "node --env-file=.env --test tests/api.test.js",
-    "enrich-locations": "node --env-file=.env scripts/enrich-locations.js"
+    "test": "node --env-file=.env --test tests/api.test.js tests/scraper-locations.test.js",
+    "enrich-locations": "node --env-file=.env scripts/enrich-locations.js",
+    "build-prices:dry": "node --env-file=.env scripts/build-prices.js --dry-run",
+    "enrich-locations:dry": "node --env-file=.env scripts/enrich-locations.js --dry-run"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.21.2",
-    "mongodb": "^6.10.0"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.7"
+    "mongodb": "^6.10.0",
+    "zipcodes": "^8.0.0"
   }
 }

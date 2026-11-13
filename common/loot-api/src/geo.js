@@ -36,6 +36,8 @@ export function findNearbyStores(db, { lat, lng, radiusMiles, chain, limit = 25 
           name: 1,
           address: 1,
           postalCode: 1,
+          city: 1,
+          geoPrecision: 1,
           location: 1,
           lastFetchedAt: 1,
           distanceMeters: { $round: ["$distanceMeters", 0] },

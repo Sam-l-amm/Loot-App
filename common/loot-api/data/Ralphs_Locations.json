@@ -1,0 +1,136 @@
+[{
+  "_id": {
+    "$oid": "6af653a0ed4309927f900da9"
+  },
+  "chains": {},
+  "locations": {
+    "bristol_farms:10720": {
+      "name": "",
+      "address": ""
+    },
+    "pavilions:10200": {
+      "name": "",
+      "address": ""
+    },
+    "ralphs:70300001": {
+      "name": "",
+      "address": ""
+    },
+    "ralphs:70300086": {
+      "name": "Ralphs, 3827 Culver Center",
+      "address": "Culver City, CA 90232"
+    },
+    "ralphs:70300088": {
+      "name": "Ralphs, 5035 Pacific Coast Hwy",
+      "address": "Torrance, CA 90505"
+    },
+    "ralphs:70300110": {
+      "name": "Ralphs, 3455 Sepulveda Blvd",
+      "address": "Torrance, CA 90505"
+    },
+    "ralphs:70300111": {
+      "name": "Ralphs, 2201 W Redondo Beach Blvd",
+      "address": "Gardena, CA 90247"
+    },
+    "ralphs:70300120": {
+      "name": "Ralphs, 1413 Hawthorne Blvd",
+      "address": "Redondo Beach, CA 90278"
+    },
+    "ralphs:70300166": {
+      "name": "Ralphs, 2700 N Sepulveda Blvd",
+      "address": "Manhattan Beach, CA 90266"
+    },
+    "ralphs:70300185": {
+      "name": "Ralphs, 5245 W Centinela Ave",
+      "address": "Los Angeles, CA 90045"
+    },
+    "ralphs:70300209": {
+      "name": "8824 S Sepulveda Blvd",
+      "address": "Los Angeles, CA 90045"
+    },
+    "ralphs:70300210": {
+      "name": "Ralphs, 11727 W Olympic Blvd",
+      "address": "Los Angeles, CA 90064"
+    },
+    "ralphs:70300266": {
+      "name": "Ralphs, 11922 S Vermont Ave",
+      "address": "Los Angeles, CA 90044"
+    },
+    "ralphs:70300269": {
+      "name": "Ralphs, 11873 Hawthorne Blvd",
+      "address": "Hawthorne, CA 90250"
+    },
+    "ralphs:70300274": {
+      "name": "Ralphs, 1730 W Manchester Ave",
+      "address": "Los Angeles, CA 90047"
+    },
+    "ralphs:70300277": {
+      "name": "Ralphs, 950 N La Brea Ave",
+      "address": "Inglewood, CA 90302"
+    },
+    "ralphs:70300278": {
+      "name": "Ralphs, 8701 Lincoln Blvd",
+      "address": "Los Angeles, CA 90045"
+    },
+    "ralphs:70300279": {
+      "name": "Ralphs, 4700 Admiralty Way",
+      "address": "Marina Del Rey, CA 90292"
+    },
+    "ralphs:70300280": {
+      "name": "Ralphs, 4311 Lincoln Blvd",
+      "address": "Marina Del Rey, CA 90292"
+    },
+    "ralphs:70300281": {
+      "name": "Ralphs, 910 Lincoln Blvd",
+      "address": "Venice, CA 90291"
+    },
+    "ralphs:70300284": {
+      "name": "Ralphs, 10772 Jefferson Blvd",
+      "address": "Culver City, CA 90230"
+    },
+    "ralphs:70300645": {
+      "name": "Ralphs, 500 N Pacific Coast Hwy",
+      "address": "El Segundo, CA 90245"
+    },
+    "ralphs:70300709": {
+      "name": "Ralphs, 11361 National Blvd",
+      "address": "Los Angeles, CA 90064"
+    },
+    "ralphs:70300022": {
+      "name": "Ralphs, 645 W 9Th St",
+      "address": "Los Angeles, CA 90015"
+    },
+    "ralphs:70300044": {
+      "name": "Ralphs, 12057 Wilshire Blvd",
+      "address": "Los Angeles, CA 90025"
+    },
+    "ralphs:70300156": {
+      "name": "Ralphs, 10309 W Olympic Blvd",
+      "address": "Los Angeles, CA 90064"
+    },
+    "ralphs:70300206": {
+      "name": "Ralphs, 5429 Hollywood Blvd",
+      "address": "Los Angeles, CA 90027"
+    },
+    "ralphs:70300039": {
+      "name": "Ralphs, 260 S La Brea Ave",
+      "address": "Los Angeles, CA 90036"
+    },
+    "ralphs:70300291": {
+      "name": "Ralphs, 4760 W Pico Blvd",
+      "address": "Los Angeles, CA 90019"
+    },
+    "ralphs:70300294": {
+      "name": "Ralphs, 2600 S Vermont Ave",
+      "address": "Los Angeles, CA 90007"
+    },
+    "vons:19176": {
+      "name": "",
+      "address": ""
+    },
+    "vons:4700": {
+      "name": "",
+      "address": ""
+    }
+  }
+}]

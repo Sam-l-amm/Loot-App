@@ -1,11 +1,44 @@
 // build-prices.js
 // Normalizes each chain's raw listings (Loot DB) into one shelfcheck.prices collection.
-// Usage:  node --env-file=.env build-prices.js            (all chains)
-//         node --env-file=.env build-prices.js ralphs     (one or more chains)
+//
+// Reads:   Loot.*_listings and <DB_NAME>.items
+// Writes:  ONLY the target collection (default "prices") in <WRITE_DB_NAME>, and only documents it builds itself.
+//          WRITE_DB_NAME defaults to DB_NAME. Set it in .env to write into a different database.
+//
+// Usage:
+//   node --env-file=.env scripts/build-prices.js --dry-run            preview, writes NOTHING
+//   node --env-file=.env scripts/build-prices.js ralphs               build one chain
+//   node --env-file=.env scripts/build-prices.js                      build all chains
+// Options:
+//   --dry-run               read-only: uses MONGODB_URI, reports what would be created/replaced
+//   --collection=NAME       write to another collection (e.g. prices_staging)
+//   --db=NAME               write to another database (overrides WRITE_DB_NAME)
+//   --force                 skip the "foreign documents" safety check (not recommended)
 import { MongoClient } from "mongodb";
 
-const client = new MongoClient(process.env.MONGODB_URI);
+const args = process.argv.slice(2);
+const flags = args.filter((a) => a.startsWith("--"));
+const wanted = args.filter((a) => !a.startsWith("--"));
+
+const DRY_RUN = flags.includes("--dry-run");
+const FORCE = flags.includes("--force");
+const TARGET = flags.find((f) => f.startsWith("--collection="))?.split("=")[1] ?? "prices";
+const SOURCE_DB = process.env.DB_NAME ?? "shelfcheck";
+const WRITE_DB =
+  flags.find((f) => f.startsWith("--db="))?.split("=")[1] ?? process.env.WRITE_DB_NAME ?? SOURCE_DB;
+const FORBIDDEN_DBS = new Set(["Loot", "admin", "local", "config"]); // never write here
+const TAG = "build-prices"; // stamped on every document this script writes
+const PROTECTED = new Set(["items", "catalog", "locations", "meta"]);
 const BATCH = 1000;
+
+if (FORBIDDEN_DBS.has(WRITE_DB) || !/^[A-Za-z0-9_-]+$/.test(WRITE_DB)) {
+  console.error(`Refusing to write to database "${WRITE_DB}".`);
+  process.exit(1);
+}
+if (!/^[A-Za-z0-9_]+$/.test(TARGET) || PROTECTED.has(TARGET)) {
+  console.error(`Refusing to use "${TARGET}" as the target collection.`);
+  process.exit(1);
+}
 
 // "$4.60" | "4.6" | 4.6 -> 4.6 ; null/garbage/0 -> null
 const money = (v) => {
@@ -71,33 +104,77 @@ const CHAINS = {
   bristol_farms: { collection: "Bristol_farms_listings", adapt: instacartStyle }, // check spelling in items.chains
 };
 
+// Dry run connects with the regular (read-only) URI, so it cannot write even by accident.
+const uri = DRY_RUN
+  ? process.env.MONGODB_URI
+  : process.env.MONGODB_WRITE_URI ?? process.env.MONGODB_URI;
+const client = new MongoClient(uri);
 await client.connect();
+
 const loot = client.db("Loot");
-const shelf = client.db("shelfcheck");
-const prices = shelf.collection("prices");
+const source = client.db(SOURCE_DB);
+const prices = client.db(WRITE_DB).collection(TARGET);
+
+console.log(
+  `Mode: ${DRY_RUN ? "DRY RUN (no writes)" : "WRITE"} | reading items from: ${SOURCE_DB} | target: ${WRITE_DB}.${TARGET}`
+);
+
+// Safety check: the target must be empty or contain only documents this script built.
+const existingCount = await prices.estimatedDocumentCount();
+const foreign = await prices.findOne({ builtBy: { $ne: TAG } }, { projection: { _id: 1 } });
+console.log(`Target currently has ~${existingCount} documents${foreign ? " (includes documents NOT built by this script)" : ""}`);
+
+if (foreign && !FORCE) {
+  if (DRY_RUN) {
+    console.warn("A real run would be REFUSED: the target contains documents this script did not create.");
+  } else {
+    console.error(
+      `Aborting: ${TARGET} contains documents this script did not create.\n` +
+        `Use --collection=<new name> to write somewhere else, or --force if you are certain.`
+    );
+    await client.close();
+    process.exit(1);
+  }
+}
 
 // Map "chain:chainProductId" -> items._id, built from items.sources
 const idMap = new Map();
-for await (const it of shelf.collection("items").find({}, { projection: { sources: 1 } })) {
+for await (const it of source.collection("items").find({}, { projection: { sources: 1 } })) {
   for (const s of it.sources ?? []) idMap.set(`${s.chain}:${s.productId}`, it._id);
 }
 console.log(`Loaded ${idMap.size} source mappings from items`);
 
-await prices.createIndex({ itemId: 1, price: 1 });
-await prices.createIndex({ chain: 1, locationKey: 1 });
-await prices.createIndex({ fetchedAt: 1 });
+if (!DRY_RUN) {
+  // Indexes only add lookup structures; they never change document data.
+  await prices.createIndex({ itemId: 1, price: 1 });
+  await prices.createIndex({ chain: 1, locationKey: 1 });
+  await prices.createIndex({ fetchedAt: 1 });
+}
 
-const wanted = process.argv.slice(2);
+const builtAt = new Date();
 
 for (const [chain, cfg] of Object.entries(CHAINS)) {
   if (wanted.length && !wanted.includes(chain)) continue;
 
-  const stats = { read: 0, written: 0, unmatched: 0, skipped: 0 };
+  const stats = DRY_RUN
+    ? { read: 0, skipped: 0, unmatched: 0, wouldCreate: 0, wouldReplace: 0 }
+    : { read: 0, skipped: 0, unmatched: 0, created: 0, replaced: 0 };
+  const samples = [];
   let ops = [];
+
   const flush = async () => {
     if (!ops.length) return;
-    await prices.bulkWrite(ops, { ordered: false });
-    stats.written += ops.length;
+    if (DRY_RUN) {
+      const ids = ops.map((o) => o.replaceOne.filter._id);
+      const existing = await prices.countDocuments({ _id: { $in: ids } });
+      stats.wouldReplace += existing;
+      stats.wouldCreate += ids.length - existing;
+      if (samples.length < 2) samples.push(ops[0].replaceOne.replacement);
+    } else {
+      const r = await prices.bulkWrite(ops, { ordered: false });
+      stats.created += r.upsertedCount;
+      stats.replaced += r.matchedCount;
+    }
     ops = [];
   };
 
@@ -109,17 +186,28 @@ for (const [chain, cfg] of Object.entries(CHAINS)) {
     const itemId = idMap.get(`${chain}:${n.chainProductId}`);
     if (!itemId) { stats.unmatched++; continue; }
 
+    const _id = `${chain}:${n.locationKey}:${n.chainProductId}`;
     ops.push({
       replaceOne: {
-        filter: { _id: `${chain}:${n.locationKey}:${n.chainProductId}` },
-        replacement: { ...n, itemId, chain, fetchedAt: d.lastFetchedAt, firstSeenAt: d.firstSeenAt },
+        filter: { _id },
+        replacement: {
+          ...n,
+          itemId,
+          chain,
+          fetchedAt: d.lastFetchedAt,
+          firstSeenAt: d.firstSeenAt,
+          builtBy: TAG,
+          builtAt,
+        },
         upsert: true,
       },
     });
     if (ops.length >= BATCH) await flush();
   }
   await flush();
+
   console.log(chain, stats);
+  if (DRY_RUN && samples.length) console.log("  sample rows:", JSON.stringify(samples, null, 2));
 }
 
 await client.close();
