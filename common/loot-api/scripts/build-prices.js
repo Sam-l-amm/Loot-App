@@ -147,7 +147,8 @@ console.log(`Loaded ${idMap.size} source mappings from items`);
 if (!DRY_RUN) {
   // Indexes only add lookup structures; they never change document data.
   await prices.createIndex({ itemId: 1, price: 1 });
-  await prices.createIndex({ chain: 1, locationKey: 1 });
+  await prices.createIndex({ chain: 1, locationKey: 1, itemId: 1 }); // item lookup at one store
+  await prices.createIndex({ onSale: 1, chain: 1, locationKey: 1 }); // deals feed
   await prices.createIndex({ fetchedAt: 1 });
 }
 

@@ -1,9 +1,9 @@
 import { Router } from "express";
 import { getDb, getDerivedDb } from "../db.js";
 import { parseGeo, findNearbyStores, isGeoIndexError, geoUnavailable } from "../geo.js";
+import { staleCutoff } from "../pricing.js";
 
 const router = Router();
-const STALE_DAYS = 7; // ignore price rows older than this
 
 const bad = (res, message) =>
   res.status(400).json({ error: { code: "BAD_REQUEST", message } });
@@ -65,7 +65,7 @@ router.get("/:id/prices", async (req, res, next) => {
     if (!item) return notFound(res);
 
     const derived = getDerivedDb(); // prices and store coordinates may live in a separate database
-    const cutoff = new Date(Date.now() - STALE_DAYS * 24 * 3600 * 1000);
+    const cutoff = staleCutoff();
     const chain = req.query.chain ? String(req.query.chain).toLowerCase() : undefined;
     const wantsGeo = req.query.lat !== undefined || req.query.lng !== undefined;
 

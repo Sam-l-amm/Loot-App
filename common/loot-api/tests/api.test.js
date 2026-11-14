@@ -83,7 +83,7 @@ test("nearby stores requires coordinates", async () => {
   assert.equal(status, 400);
   assert.equal(body.error.code, "BAD_REQUEST");
 });
- 
+
 test("nearby stores are sorted nearest first", async (t) => {
   const { status, body } = await getJson("/v1/stores/nearby?lat=34.05&lng=-118.24&radiusMiles=25");
   if (status === 503) return t.skip("store coordinates not loaded yet");
@@ -91,8 +91,59 @@ test("nearby stores are sorted nearest first", async (t) => {
   const d = body.data.map((s) => s.distanceMeters);
   assert.deepEqual(d, [...d].sort((a, b) => a - b));
 });
- 
+
 test("prices with invalid coordinates returns 400", async () => {
   const { status } = await getJson(`/v1/items/${sampleItem._id}/prices?lat=abc&lng=-118`);
   assert.equal(status, 400);
+});
+
+test("deals requires a location or a store", async () => {
+  const { status, body } = await getJson("/v1/deals");
+  assert.equal(status, 400);
+  assert.equal(body.error.code, "BAD_REQUEST");
+});
+
+test("deals near a point are sorted by discount", async (t) => {
+  const { status, body } = await getJson("/v1/deals?lat=33.96&lng=-118.40&radiusMiles=10&limit=10");
+  if (status === 503) return t.skip("store coordinates not loaded yet");
+  assert.equal(status, 200);
+  if (!body.data.length) return t.skip("no deals found");
+
+  const d = body.data.map((x) => x.discountPct);
+  assert.deepEqual(d, [...d].sort((a, b) => b - a));
+  for (const deal of body.data) {
+    assert.ok(deal.item.name);
+    assert.ok(deal.price < deal.regularPrice);
+  }
+});
+
+test("deals at one store only return that store", async (t) => {
+  const { status, body } = await getJson("/v1/deals?chain=ralphs&locationId=70300185&limit=5");
+  assert.equal(status, 200);
+  if (!body.data.length) return t.skip("no deals found at that store");
+  for (const deal of body.data) assert.equal(deal.store.locationId, "70300185");
+});
+
+test("deals for an unknown store returns 404", async () => {
+  const { status } = await getJson("/v1/deals?chain=ralphs&locationId=nope");
+  assert.equal(status, 404);
+});
+
+test("store items require q", async () => {
+  const { status, body } = await getJson("/v1/stores/ralphs/70300185/items");
+  assert.equal(status, 400);
+  assert.equal(body.error.code, "BAD_REQUEST");
+});
+
+test("store items for an unknown store returns 404", async () => {
+  const { status } = await getJson("/v1/stores/ralphs/nope/items?q=milk");
+  assert.equal(status, 404);
+});
+
+test("store items are sorted by price by default", async (t) => {
+  const { status, body } = await getJson("/v1/stores/ralphs/70300185/items?q=milk&limit=10");
+  assert.equal(status, 200);
+  if (!body.data.length) return t.skip("no milk prices at that store yet");
+  const p = body.data.map((x) => x.price);
+  assert.deepEqual(p, [...p].sort((a, b) => a - b));
 });

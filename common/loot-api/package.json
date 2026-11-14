@@ -7,7 +7,7 @@
     "dev": "node --watch --env-file=.env src/server.js",
     "start": "node --env-file=.env src/server.js",
     "build-prices": "node --env-file=.env scripts/build-prices.js",
-    "test": "node --env-file=.env --test tests/api.test.js tests/scraper-locations.test.js",
+    "test": "node --env-file=.env --test tests/api.test.js tests/scraper-locations.test.js tests/pricing.test.js",
     "enrich-locations": "node --env-file=.env scripts/enrich-locations.js",
     "build-prices:dry": "node --env-file=.env scripts/build-prices.js --dry-run",
     "enrich-locations:dry": "node --env-file=.env scripts/enrich-locations.js --dry-run"
