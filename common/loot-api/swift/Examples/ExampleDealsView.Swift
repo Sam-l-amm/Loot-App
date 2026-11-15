@@ -1,5 +1,6 @@
 import SwiftUI
 import CoreLocation
+import ShelfCheckKit
 
 // Add to Info.plist:  NSLocationWhenInUseUsageDescription = "Used to find deals at stores near you."
 

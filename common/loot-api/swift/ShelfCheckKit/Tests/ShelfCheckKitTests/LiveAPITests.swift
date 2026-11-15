@@ -4,6 +4,7 @@ import ShelfCheckKit
 /// Runs against a REAL server. Skipped unless SHELFCHECK_API_URL is set, e.g.
 ///   macOS/Linux:        SHELFCHECK_API_URL=http://localhost:3000 swift test
 ///   Windows PowerShell: $env:SHELFCHECK_API_URL="http://localhost:3000"; swift test
+/// For a hosted API that requires a key, also set SHELFCHECK_API_KEY.
 final class LiveAPITests: XCTestCase {
 
     private func liveAPI() throws -> ShelfCheckAPI {
@@ -11,7 +12,7 @@ final class LiveAPITests: XCTestCase {
               let url = URL(string: value) else {
             throw XCTSkip("Set SHELFCHECK_API_URL (e.g. http://localhost:3000) to run live tests")
         }
-        return ShelfCheckAPI(baseURL: url)
+        return ShelfCheckAPI(baseURL: url, apiKey: ProcessInfo.processInfo.environment["SHELFCHECK_API_KEY"])
     }
 
     func testSearchAndChainPrices() async throws {

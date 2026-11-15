@@ -29,7 +29,7 @@ final class StubURLProtocol: URLProtocol {
     override func stopLoading() {}
 }
 
-private func makeAPI(status: Int = 200, json: String,
+private func makeAPI(status: Int = 200, json: String, apiKey: String? = nil,
                      capture: @escaping (URLRequest) -> Void = { _ in }) -> ShelfCheckAPI {
     StubURLProtocol.handler = { request in
         capture(request)
@@ -38,6 +38,7 @@ private func makeAPI(status: Int = 200, json: String,
     let config = URLSessionConfiguration.ephemeral
     config.protocolClasses = [StubURLProtocol.self]
     return ShelfCheckAPI(baseURL: URL(string: "http://test.local")!,
+                         apiKey: apiKey,
                          session: URLSession(configuration: config))
 }
 
@@ -189,6 +190,40 @@ final class ShelfCheckAPITests: XCTestCase {
             XCTAssertEqual(error.errorDescription, "Store locations aren't available yet.")
         } catch {
             XCTFail("unexpected error: \(error)")
+        }
+    }
+
+    func testApiKeyHeaderIsSentWhenConfigured() async throws {
+        var seen: URLRequest?
+        let api = makeAPI(json: #"{"data":[]}"#, apiKey: "secret", capture: { seen = $0 })
+        _ = try await api.search("milk")
+        XCTAssertEqual(seen?.value(forHTTPHeaderField: "x-api-key"), "secret")
+    }
+
+    func testNoApiKeyHeaderByDefault() async throws {
+        var seen: URLRequest?
+        let api = makeAPI(json: #"{"data":[]}"#, capture: { seen = $0 })
+        _ = try await api.search("milk")
+        XCTAssertNil(seen?.value(forHTTPHeaderField: "x-api-key"))
+    }
+
+    func testUnauthorizedAndRateLimitMessages() async {
+        let unauthorized = makeAPI(status: 401, json:
+            #"{"error":{"code":"UNAUTHORIZED","message":"Missing or invalid API key"}}"#)
+        do {
+            _ = try await unauthorized.search("milk")
+            XCTFail("expected an error")
+        } catch {
+            XCTAssertEqual((error as? APIError)?.errorDescription, "The API key is missing or invalid.")
+        }
+
+        let limited = makeAPI(status: 429, json:
+            #"{"error":{"code":"RATE_LIMITED","message":"Too many requests, try again shortly"}}"#)
+        do {
+            _ = try await limited.search("milk")
+            XCTFail("expected an error")
+        } catch {
+            XCTAssertEqual((error as? APIError)?.errorDescription, "Too many requests. Please try again shortly.")
         }
     }
 

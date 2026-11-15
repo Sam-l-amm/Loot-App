@@ -3,9 +3,6 @@
 //
 // Coordinates come from, in order of preference:
 //   1. data/location-coordinates.json  - optional MANUAL coordinates (exact; overrides everything)
-//          Currently set to data/Ralphs_locations.json, but can be used for any chain. Format is an array of objects with:
-//          { chain, locationId, name?, address?, postalCode?, lat, lng }.
-//          The chain and locationId must match the scraper's _id (chain:locationId).
 //   2. the ZIP code in the scraped address -> centre of that ZIP (approximate)
 //   3. for stores with no address: the postalCode found in that chain's listings (approximate)
 //

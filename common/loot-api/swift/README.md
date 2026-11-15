@@ -20,10 +20,16 @@ Start the API (`npm run dev`), then:
 
 Without the variable, the live tests are skipped.
 
+For a hosted API that requires a key, also set `SHELFCHECK_API_KEY`
+(`$env:SHELFCHECK_API_KEY="your-key"` in PowerShell).
+
 ## Use it in the Xcode app
 
 1. File > Add Package Dependencies... > Add Local... > choose `swift/ShelfCheckKit`
 2. Add the `ShelfCheckKit` library to the app target
-3. `import ShelfCheckKit` and call `ShelfCheckAPI()`
+3. `import ShelfCheckKit` and create the client:
+
+       let api = ShelfCheckAPI()                                              // local API, no key
+       let api = ShelfCheckAPI(baseURL: URL(string: "https://...")!, apiKey: "your-key")  // hosted API
 
 Teammates just `git pull`; nothing is copied by hand.

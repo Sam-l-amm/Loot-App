@@ -1,7 +1,10 @@
 // Shared helpers for price queries. Nothing in here touches the database directly,
 // so it can be unit-tested on its own.
 
-export const STALE_DAYS = 7; // ignore price rows older than this
+// Ignore price rows older than this many days. Override with PRICE_MAX_AGE_DAYS in .env
+// (e.g. 60 while developing against an older scrape).
+const configuredAge = Number(process.env.PRICE_MAX_AGE_DAYS);
+export const STALE_DAYS = configuredAge > 0 ? configuredAge : 7;
 export const staleCutoff = () => new Date(Date.now() - STALE_DAYS * 24 * 3600 * 1000);
 
 export const tokenize = (q) =>

@@ -22,8 +22,10 @@ after(async () => {
   await closeDb();
 });
 
+// If API_KEYS is set in .env, send the first key so these tests still pass.
+const apiKey = (process.env.API_KEYS ?? "").split(",")[0].trim();
 const getJson = async (path) => {
-  const res = await fetch(base + path);
+  const res = await fetch(base + path, { headers: apiKey ? { "x-api-key": apiKey } : {} });
   return { status: res.status, body: await res.json() };
 };
 

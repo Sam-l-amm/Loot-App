@@ -1,0 +1,30 @@
+# Render Blueprint: New > Blueprint in the Render dashboard, pick this repo.
+# Secrets marked "sync: false" are asked for in the dashboard and never stored in git.
+services:
+  - type: web
+    name: shelfcheck-api
+    runtime: node
+    # rootDir: common/loot-api   # uncomment if package.json is NOT at the repo root (path from the repo root)
+    plan: free            # free instances sleep after ~15 min idle; see DEPLOY.md
+    buildCommand: npm install
+    startCommand: npm run start:prod
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DB_NAME
+        value: shelfcheck
+      - key: WRITE_DB_NAME
+        value: yourdb
+      - key: PRICE_MAX_AGE_DAYS
+        value: "60"
+      - key: RATE_LIMIT_PER_MIN
+        value: "120"
+      - key: MONGODB_URI     # Atlas connection string for a READ-ONLY user
+        sync: false
+      - key: API_KEYS        # comma-separated keys you hand to teammates
+        sync: false
+      - key: CORS_ORIGINS    # your web app's origin(s); leave empty to allow any
+        sync: false
