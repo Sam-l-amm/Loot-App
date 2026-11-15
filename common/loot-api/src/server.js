@@ -12,7 +12,7 @@ await connectDb();
 
 const port = process.env.PORT || 3000;
 app.listen(port, '0.0.0.0', () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log(`Server running on port ${port}`);
 });
 
 const server = app.listen(port, () =>
