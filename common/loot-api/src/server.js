@@ -11,15 +11,12 @@ if (process.env.NODE_ENV === "production" && apiKeys().length === 0) {
 await connectDb();
 
 const port = process.env.PORT || 3000;
-app.listen(port, '0.0.0.0', () => {
-  console.log(`Server running on port ${port}`);
-});
 
-const server = app.listen(port, () =>
+const server = app.listen(port, '0.0.0.0', () => {
   console.log(
     `API running on port ${port} (${apiKeys().length ? "API key required" : "NO API key: development mode"})`
-  )
-);
+  );
+});
 
 // Hosting platforms stop containers with SIGTERM; close cleanly
 const shutdown = () => server.close(async () => { await closeDb(); process.exit(0); });
