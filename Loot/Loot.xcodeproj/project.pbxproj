@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		7AC98C4030AB965C00D68AB5 /* ShelfCheckKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7AC98C3F30AB965C00D68AB5 /* ShelfCheckKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		7AC7674E30A842B400FA1252 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -29,9 +33,22 @@
 		7AC7675730A842B400FA1252 /* LootUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LootUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		7ABB628930AAE7ED003B85C9 /* Exceptions for "Loot" folder in "Loot" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 7AC7673C30A842AE00FA1252 /* Loot */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		7AC7673F30A842AE00FA1252 /* Loot */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				7ABB628930AAE7ED003B85C9 /* Exceptions for "Loot" folder in "Loot" target */,
+			);
 			path = Loot;
 			sourceTree = "<group>";
 		};
@@ -52,6 +69,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7AC98C4030AB965C00D68AB5 /* ShelfCheckKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +130,7 @@
 			);
 			name = Loot;
 			packageProductDependencies = (
+				7AC98C3F30AB965C00D68AB5 /* ShelfCheckKit */,
 			);
 			productName = Loot;
 			productReference = 7AC7673D30A842AE00FA1252 /* Loot.app */;
@@ -195,6 +214,9 @@
 			);
 			mainGroup = 7AC7673430A842AE00FA1252;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7AC98C3E30AB965C00D68AB5 /* XCLocalSwiftPackageReference "../common/loot-api/swift/ShelfCheckKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 7AC7673E30A842AE00FA1252 /* Products */;
 			projectDirPath = "";
@@ -399,9 +421,12 @@
 				DEVELOPMENT_TEAM = U3397XWQ37;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Loot/Info.plist;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Loot uses your location to show nearby stores and prices.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -413,7 +438,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -428,9 +453,12 @@
 				DEVELOPMENT_TEAM = U3397XWQ37;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Loot/Info.plist;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Loot uses your location to show nearby stores and prices.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -442,7 +470,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -460,7 +488,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Loot.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Loot";
 			};
 			name = Debug;
@@ -479,7 +507,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Loot.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Loot";
 			};
 			name = Release;
@@ -496,7 +524,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_TARGET_NAME = Loot;
 			};
 			name = Debug;
@@ -513,7 +541,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_TARGET_NAME = Loot;
 			};
 			name = Release;
@@ -558,6 +586,20 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		7AC98C3E30AB965C00D68AB5 /* XCLocalSwiftPackageReference "../common/loot-api/swift/ShelfCheckKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../common/loot-api/swift/ShelfCheckKit";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7AC98C3F30AB965C00D68AB5 /* ShelfCheckKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ShelfCheckKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 7AC7673530A842AE00FA1252 /* Project object */;
 }
